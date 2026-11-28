@@ -4,14 +4,18 @@
 
 import { initRouter } from './router.js';
 import { drawBarChart, drawLineChart, drawDonut } from './charts.js';
-import { GDP_GROWTH, POVERTY_SERIES, HDI_SERIES, POPULATION_SERIES, SECTORS, PROVINCES, density } from './data.js';
-import { fmtInt } from './format.js';
+import { GDP_GROWTH, POVERTY_SERIES, HDI_SERIES, POPULATION_SERIES, SECTORS, INFLATION_SERIES, TPT_SERIES } from './data.js';
+import { PROVINCES, density } from './provinces.js';
+import { wireBandingkan, wireKalkulator } from './tools.js';
+import { fmtNum, fmtInt } from './format.js';
 
 const SERIES = {
   gdp: { data: GDP_GROWTH, caption: 'Pertumbuhan PDB tahunan (c-to-c), persen. Sumber: BPS, 2024.', kind: 'bar' },
   poverty: { data: POVERTY_SERIES, caption: 'Persentase penduduk miskin, Maret tiap tahun. Sumber: BPS, 2024.', kind: 'line' },
   hdi: { data: HDI_SERIES, caption: 'Indeks Pembangunan Manusia (poin). Sumber: BPS, 2024.', kind: 'line' },
   pop: { data: POPULATION_SERIES, caption: 'Jumlah penduduk (juta jiwa). Sumber: BPS, 2024.', kind: 'line' },
+  inflation: { data: INFLATION_SERIES, caption: 'Inflasi Desember (year-on-year), persen. Sumber: BPS via Bank Indonesia, 2015–2024.', kind: 'bar' },
+  tpt: { data: TPT_SERIES, caption: 'Tingkat pengangguran terbuka bulan Agustus, persen. Sumber: BPS (Sakernas), 2020–2024.', kind: 'line' },
 };
 
 function drawDashboardChart(key) {
@@ -49,6 +53,8 @@ function drawEconChart() {
 function wireEkonomi() {
   econKind = 'bar';
   drawEconChart();
+  const infl = document.getElementById('infl-chart');
+  if (infl) drawBarChart(infl, INFLATION_SERIES.map((p) => ({ ...p, highlight: p.year === 2022 })));
   document.querySelectorAll('[data-chart]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-chart]').forEach((b) => b.classList.remove('active'));
@@ -69,6 +75,8 @@ function wireSosial() {
   if (pov) drawLineChart(pov, POVERTY_SERIES);
   const hdi = document.getElementById('hdi-chart');
   if (hdi) drawLineChart(hdi, HDI_SERIES);
+  const tpt = document.getElementById('tpt-chart');
+  if (tpt) drawLineChart(tpt, TPT_SERIES);
 }
 
 let sortKey = 'population';
@@ -92,8 +100,8 @@ function renderProvRows() {
   const count = document.getElementById('prov-count');
   if (!tbody) return;
   const rows = provinceRows(input ? input.value : '');
-  tbody.innerHTML = rows.map((p) => `<tr><td>${p.name}</td><td class="num">${fmtInt(p.population)}</td><td class="num">${fmtInt(p.area)}</td><td class="num">${fmtInt(p.density)}</td></tr>`).join('');
-  if (count) count.textContent = `Menampilkan ${rows.length} dari 10 provinsi. Sumber: BPS, 2024.`;
+  tbody.innerHTML = rows.map((p) => `<tr><td>${p.name}</td><td class="num">${fmtNum(p.population, 1)}</td><td class="num">${fmtInt(p.area)}</td><td class="num">${fmtInt(p.density)}</td></tr>`).join('');
+  if (count) count.textContent = `Menampilkan ${rows.length} dari 38 provinsi. Sumber: BPS, Statistik Indonesia 2025, Tabel 3.1.1.`;
 }
 
 function wireProvinsi() {
@@ -117,6 +125,8 @@ window.__statnusaAfterRender = (route) => {
     else if (route === '/penduduk') wirePenduduk();
     else if (route === '/sosial') wireSosial();
     else if (route === '/provinsi') wireProvinsi();
+    else if (route === '/bandingkan') wireBandingkan();
+    else if (route === '/kalkulator') wireKalkulator();
   });
 };
 

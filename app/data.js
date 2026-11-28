@@ -98,12 +98,43 @@ export const INDICATORS = [
 ];
 
 export const GDP_GROWTH = [
+  { year: 2015, value: 4.88 },
+  { year: 2016, value: 5.03 },
+  { year: 2017, value: 5.07 },
+  { year: 2018, value: 5.17 },
   { year: 2019, value: 5.02 },
   { year: 2020, value: -2.07 },
   { year: 2021, value: 3.7 },
   { year: 2022, value: 5.31 },
   { year: 2023, value: 5.05 },
   { year: 2024, value: 5.03 },
+];
+
+// December year-on-year inflation (BPS consumer price index, as
+// tabulated by Bank Indonesia). Used by the Ekonomi inflation chart
+// and by the inflation calculator in tools.js.
+export const INFLATION_SERIES = [
+  { year: 2015, value: 3.35 },
+  { year: 2016, value: 3.02 },
+  { year: 2017, value: 3.61 },
+  { year: 2018, value: 3.13 },
+  { year: 2019, value: 2.72 },
+  { year: 2020, value: 1.68 },
+  { year: 2021, value: 1.87 },
+  { year: 2022, value: 5.51 },
+  { year: 2023, value: 2.61 },
+  { year: 2024, value: 1.57 },
+];
+
+// Open unemployment rate (TPT), August of each year, from the BPS
+// Sakernas headline releases. The series starts in 2020: published
+// figures for August 2019 differ between sources.
+export const TPT_SERIES = [
+  { year: 2020, value: 7.07 },
+  { year: 2021, value: 6.49 },
+  { year: 2022, value: 5.86 },
+  { year: 2023, value: 5.32 },
+  { year: 2024, value: 4.91 },
 ];
 
 export const POVERTY_SERIES = [
@@ -148,18 +179,8 @@ export const AGE_STRUCTURE = [
   { group: '65+ tahun', share: 6.8 },
 ];
 
-export const PROVINCES = [
-  { name: 'Jawa Barat', population: 50345, area: 35378 },
-  { name: 'Jawa Timur', population: 41814, area: 47803 },
-  { name: 'Jawa Tengah', population: 37893, area: 32801 },
-  { name: 'Sumatera Utara', population: 16034, area: 72981 },
-  { name: 'Banten', population: 12434, area: 9662 },
-  { name: 'DKI Jakarta', population: 10562, area: 664 },
-  { name: 'Sulawesi Selatan', population: 9463, area: 46717 },
-  { name: 'Lampung', population: 9254, area: 34624 },
-  { name: 'Sumatera Selatan', population: 8873, area: 91592 },
-  { name: 'Riau', population: 6975, area: 87024 },
-];
+// The 38-province table lives in provinces.js (one file per task);
+// views import PROVINCES, density and the island helpers from there.
 
 export const TRADE = [
   { year: 2019, exports: 167.68, imports: 170.72 },
@@ -178,10 +199,6 @@ export const FACTS = [
   { label: 'Rasio gini', value: '0,379', source: 'BPS', year: 2024 },
   { label: 'Garis kemiskinan', value: 'Rp595.242/kapita/bln', source: 'BPS', year: 2024 },
 ];
-
-export function density(p) {
-  return Math.round((p.population * 1000) / p.area);
-}
 
 export function sourceLine(source, year) {
   return `Sumber: ${source}, ${year}`;
