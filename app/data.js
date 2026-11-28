@@ -174,7 +174,7 @@ export const FACTS = [
   { label: 'Luas wilayah', value: '1,89 juta km²', source: 'BPS', year: 2023 },
   { label: 'Jumlah pulau', value: '17.508', source: 'BPS', year: 2023 },
   { label: 'Kepadatan penduduk', value: '149 jiwa/km²', source: 'BPS', year: 2024 },
-  { label: 'Angka harapan hidup', value: '73,8 tahun', source: 'BPS', year: 2024 },
+  { label: 'Angka harapan hidup', value: '74,15 tahun', source: 'BPS', year: 2024 },
   { label: 'Rasio gini', value: '0,379', source: 'BPS', year: 2024 },
   { label: 'Garis kemiskinan', value: 'Rp595.242/kapita/bln', source: 'BPS', year: 2024 },
 ];

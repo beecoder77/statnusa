@@ -157,7 +157,7 @@ export function renderSosial() {
         <div><dt>Angkatan kerja</dt><dd>152,1 juta jiwa</dd><dd class="src">Sumber: BPS, Agustus 2024</dd></div>
         <div><dt>Penduduk usia kerja</dt><dd>215,37 juta jiwa</dd><dd class="src">Sumber: BPS, Agustus 2024</dd></div>
         <div><dt>Rasio gini</dt><dd>0,379 (Mar) · 0,381 (Sep)</dd><dd class="src">Sumber: BPS, 2024</dd></div>
-        <div><dt>Angka harapan hidup</dt><dd>73,8 tahun</dd><dd class="src">Sumber: BPS, 2024</dd></div>
+        <div><dt>Angka harapan hidup</dt><dd>74,15 tahun</dd><dd class="src">Sumber: BPS, 2024</dd></div>
       </dl>
     </div>
   </section>`;
