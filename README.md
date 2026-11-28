@@ -6,6 +6,15 @@
 
 StatNusa — situs statistik Indonesia: dasbor delapan indikator utama (penduduk, PDB, pertumbuhan, kemiskinan, pengangguran, IPM, inflasi, ekspor), seri waktu PDB/kemiskinan/IPM/penduduk 2019–2024, tabel sepuluh provinsi terbesar yang bisa diurutkan dan dicari, serta halaman metodologi. Setiap angka menampilkan sumber dan tahunnya (BPS, 2024). Vanilla JS tanpa framework, sepenuhnya offline.
 
+## Screenshots
+
+![Dasbor](ss/01-dashboard.jpg)
+
+![Ekonomi](ss/02-ekonomi.jpg)
+
+![Provinsi](ss/03-provinsi.jpg)
+
+![Tampilan ponsel](ss/04-phone.jpg)
 ## Run it
 
 ```sh
